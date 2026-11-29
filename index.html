@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>AIニュース週報 第15回｜2026.11.16-11.23</title>
+<title>AIニュース週報 第16回｜2026.11.23-11.30</title>
 <style>
   :root {
     --main: #D4722A;
@@ -250,33 +250,33 @@
 <div class="wrap">
 
   <header>
-    <span class="kicker">AIニュース週報 ／ 第15回</span>
-    <h1>今週のAI動向<br><span class="accent">2026年11月16日〜11月23日</span></h1>
+    <span class="kicker">AIニュース週報 ／ 第16回</span>
+    <h1>今週のAI動向<br><span class="accent">2026年11月23日〜11月30日</span></h1>
     <p class="period">全5件・重要度高2件／中3件</p>
   </header>
 
   <div class="summary-box">
     <span class="label">今週の一言まとめ</span>
-    <p>今週はClaude Codeの地味な仕様変更がでかかったな。スケジュールタスクと`/loop`の仕様が変わって、前のバージョンで作ったルーティンはだいたい再設定が要るようになったから、この週報みたいに毎週自動で動かしてる人は一回動いとるか確認した方がええで。`easel`の自動グラフは、アンケート集計の資料作りにそのまま効くやつや。</p>
+    <p>今週はLINEのLIFF SDKの脆弱性対応がいちばん実務に効くやつやな。古いバージョンのまま置いてると11月24日ごろから利用制限がかかるから、VPSで動かしてるLIFFアプリ、バージョンだけ先に確認した方がええで。Claude側はartifactをMac・Windowsのアプリとしてインストールできるようになったんも地味に便利で、資料系のartifactをいちいちチャット開かんでも手元に置けるようになったんが嬉しいとこや。</p>
   </div>
 
   <!-- 1: 高 -->
   <div class="card high">
     <div class="badge-row">
       <span class="badge high">重要度：高</span>
-      <span class="date">2026-11-19〜11-20</span>
+      <span class="date">2026-11-24</span>
     </div>
-    <h2>ルーティンと/loopの仕様変更、再設定が必要に</h2>
+    <h2>古いLIFF SDKに脆弱性、11月24日から制限</h2>
     <div class="block">
       <p class="h">何があったか</p>
-      <p>11月19日のClaude Codeアップデートで、以前のバージョンで保存したスケジュールタスク（＝クラウドの「ルーティン」のこと。この週報もこの仕組みで動いている）は、新しくサインインしたセッションでは大半が再設定し直す必要がある仕様に変わった（`--resume`で元のセッションをそのまま続ける分は動く）。翌20日には、定期スケジュールタスクと`/loop`がセッションが生きている間は7日ではなく最大30日間動くように変わったが、この変更より前に作ったタスクは7日で終わる。</p>
+      <p>LINEが2026年10月20日、LIFF（＝LINEアプリ内でWebページを動かす仕組みのこと）のSDK（＝そのWebページを作るための部品群のこと）のうち、v2.20.0からv2.31.0までの古いバージョンにXSS（＝悪意のあるスクリプトが実行されてしまう脆弱性のこと）が見つかったと発表した。2026年11月24日ごろから、この古いバージョンのままのLIFFアプリは利用そのものに制限がかかる予定で、最新版はv2.32.0。</p>
     </div>
     <div class="block">
       <p class="h">何ができるようになるか</p>
-      <p>この週報のように毎週自動で動かしているクラウドのルーティンや、LINE Bot関連で組んでいる`/loop`の自動タスクが、この更新をまたいで動き続けているか自分で確認し、止まっていたら設定をし直す必要があると分かる。</p>
+      <p>自作のLINE BotやLIFFアプリで、このSDKをv2.31.1以降（できればv2.32.0）に自分で上げているかどうかを今すぐ確認でき、上げていなければVPS上のアプリが11月24日以降に動かなくなるのを事前に防げると分かる。</p>
     </div>
-    <a class="source-link" href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">
-      <span class="arrow">&#8599;</span> code.claude.com/docs/en/changelog
+    <a class="source-link" href="https://developers.line.biz/en/docs/liff/release-notes/" target="_blank" rel="noopener">
+      <span class="arrow">&#8599;</span> developers.line.biz/en/docs/liff/release-notes
     </a>
   </div>
 
@@ -284,19 +284,19 @@
   <div class="card high">
     <div class="badge-row">
       <span class="badge high">重要度：高</span>
-      <span class="date">2026-11-20</span>
+      <span class="date">2026-11-24</span>
     </div>
-    <h2>Claude Codeにグラフ自動描画「easel」追加</h2>
+    <h2>artifactをMac/Windowsアプリ化できる機能</h2>
     <div class="block">
       <p class="h">何があったか</p>
-      <p>11月20日、Claude Codeに「easel」（＝頼んだときやMCPのメトリクス結果の下で、自動的にグラフを描いてくれる組み込みmodのこと）が追加された。Pro・Maxプラン（一部Team・Enterprise環境でも）のmacOS・Linuxで有効になっており、自動で出るグラフが要らない場合は`/config`でオフにできる。</p>
+      <p>11月24日、AnthropicがClaudeの「artifact」（＝チャット内でClaudeに作ってもらえる資料やダッシュボードのようなページのこと）を、ベータでMac・Windowsのデスクトップアプリとしてインストールできる「Install as app」を追加した。インストールしたartifactは専用のアイコンと単体のウィンドウを持ち、Claudeや自分が繋いでいる連携先（コネクタ）をそのまま使える。全プランでベータ利用できる。</p>
     </div>
     <div class="block">
       <p class="h">何ができるようになるか</p>
-      <p>アンケート集計や顧客向け資料の数字をClaude Codeに渡すだけで、その場でグラフを自動的に描いてくれるようになり、グラフ作成の手間が一段減る。</p>
+      <p>アンケート集計の結果やダッシュボードのようなartifactを作ったとき、毎回Claudeのチャット画面を開き直さずに、手元の単体アプリとしてインストールして置いておけるようになり、見返す・使い回す手間が減る。</p>
     </div>
-    <a class="source-link" href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">
-      <span class="arrow">&#8599;</span> code.claude.com/docs/en/changelog
+    <a class="source-link" href="https://claude.com/resources/articles/install-as-app" target="_blank" rel="noopener">
+      <span class="arrow">&#8599;</span> claude.com/resources/articles/install-as-app
     </a>
   </div>
 
@@ -304,19 +304,19 @@
   <div class="card mid">
     <div class="badge-row">
       <span class="badge mid">重要度：中</span>
-      <span class="date">2026-11-19</span>
+      <span class="date">2026-11-24〜11-25</span>
     </div>
-    <h2>/code-review、バグ検出専用に変更</h2>
+    <h2>MCPサーバーがskillを配れるように</h2>
     <div class="block">
       <p class="h">何があったか</p>
-      <p>同じ11月19日のアップデートで、Claude Codeの`/code-review`は多くのモデルでバグとCLAUDE.md違反の指摘だけに絞られるようになった。コードの整理・簡略化・効率化（ムダの削減）についての指摘は、新しく`/simplify`というコマンドで行う形に分かれ、問題がなければ`/code-review`は「Code review found no issues.」と表示するようになった。</p>
+      <p>11月24〜25日、ClaudeとClaude Codeに「Skills over MCP」（＝繋いでいるMCPサーバー（＝外部サービスをClaudeに繋ぐ仕組みのこと）が、使い方のガイドである「skill」を自分のツールと一緒に配れるようになるベータ機能のこと）が追加された。Claude Codeでは、繋いでいるMCPサーバーが提供するskillが`server:skill`という形でそのまま`/`メニューに出てくるようになる。Pro・Max・Ultraプランでは既定でオン。</p>
     </div>
     <div class="block">
       <p class="h">何ができるようになるか</p>
-      <p>Next.js・FastAPIで自作しているアプリのコードをClaude Codeの`/code-review`でチェックしているとき、今後はバグ指摘だけが返ってくるようになり、コードの整理やムダの削減まで見てほしいときは別に`/simplify`を使う必要があると分かる。</p>
+      <p>Claude Codeで繋いでいる外部サービスのMCPサーバーが今後skillを配るようになれば、自分でそのサービスの使い方をskillとして書き起こしてインストールしなくても、`/`メニューからそのまま呼び出せるようになる。</p>
     </div>
-    <a class="source-link" href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">
-      <span class="arrow">&#8599;</span> code.claude.com/docs/en/changelog
+    <a class="source-link" href="https://claude.com/resources/articles/skills-over-mcp-tasks-and-more" target="_blank" rel="noopener">
+      <span class="arrow">&#8599;</span> claude.com/resources/articles/skills-over-mcp-tasks-and-more
     </a>
   </div>
 
@@ -324,16 +324,16 @@
   <div class="card mid">
     <div class="badge-row">
       <span class="badge mid">重要度：中</span>
-      <span class="date">2026-11-18</span>
+      <span class="date">2026-11-23</span>
     </div>
-    <h2>ChatGPT、録音10分上限なしの文字起こし追加</h2>
+    <h2>ChatGPTのChat欄がGPT-6.2に切り替え</h2>
     <div class="block">
       <p class="h">何があったか</p>
-      <p>11月18日、ChatGPTに「Live Dictation」（＝話した内容をその場でリアルタイムに文字へ変換してくれる機能のこと）が、iOS・Android・ウェブ・デスクトップの全プランに展開された。これまであった10分の録音上限が撤廃され、音声の波形をタップ・クリックするとその場の文字起こしが見られ、あとからプロンプト欄で編集もできる。</p>
+      <p>11月23日、OpenAIがChatGPTの通常のChat欄（Work・Codexとは別の、普段使うチャット画面のこと）のモデルを新しい「GPT-6.2」に切り替え始めた。Plus・Pro・Business・Enterprise向けに展開中で、複雑で手順の多い頼み方への対応、画像の理解、指示への従いやすさ、ウェブでの調べものの精度が上がっているとされる。</p>
     </div>
     <div class="block">
       <p class="h">何ができるようになるか</p>
-      <p>議事録づくりで長めの会議を録音するとき、今まであった10分という上限がなくなり、ChatGPTでそのまま長時間の音声をリアルタイムに文字化できるようになる。</p>
+      <p>顧客向け資料の下書きや、スクリーンショット・写真を読み込ませて内容を確認してもらう場面で、いつも使っている通常のChat欄が自動でGPT-6.2に切り替わり、同じ使い方のままで画像の読み取りや調べものの精度が上がる。</p>
     </div>
     <a class="source-link" href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes" target="_blank" rel="noopener">
       <span class="arrow">&#8599;</span> help.openai.com/en/articles/6825453-chatgpt-release-notes
@@ -344,25 +344,26 @@
   <div class="card mid">
     <div class="badge-row">
       <span class="badge mid">重要度：中</span>
-      <span class="date">2026-11-20</span>
+      <span class="date">2026-11-25</span>
     </div>
-    <h2>ChatGPTの資料ページ「Space」、Plusに拡大</h2>
+    <h2>Flex Messageシミュレーターがリニューアル</h2>
     <div class="block">
       <p class="h">何があったか</p>
-      <p>11月20日、これまでPro・Business・Enterprise限定だったChatGPTの「Space」（＝チャットの「Library」に代わる、ページや資料をチーム・AIと一緒に作って共同編集できる場のこと）が、18歳以上のPlusユーザーにも世界的に展開され始めた。作ったページを見るにはPlus以上のアカウントとSpaceへのアクセスが必要で、無料プランでは開けない。</p>
+      <p>11月25日、LINEがMessaging APIのFlex Message（＝LINE Botで使う、レイアウトを自由に組めるリッチなメッセージのこと）をブラウザ上で確認できる「Flex Message Simulator」をリニューアルした。新しいレイアウトになり、プレビュー画面での動画再生や送信先の設定画面が分かりやすくなった。ダークモードや画面サイズの切り替えボタンも加わった。</p>
     </div>
     <div class="block">
       <p class="h">何ができるようになるか</p>
-      <p>顧客向け資料やLPの下書きを作るとき、Plusプランでも、ChatGPTで共同編集できるインタラクティブなページをその場で作れるようになり、資料作成の選択肢が増える。</p>
+      <p>LINE Bot運用でFlex Messageを作るとき、ブラウザ上のシミュレーターで動画入りのメッセージの見え方をそのまま確認できたり、送信先を切り替えて試したりしやすくなり、本番に出す前の確認作業が少し楽になる。</p>
     </div>
-    <a class="source-link" href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes" target="_blank" rel="noopener">
-      <span class="arrow">&#8599;</span> help.openai.com/en/articles/6825453-chatgpt-release-notes
+    <a class="source-link" href="https://developers.line.biz/en/news/2026/11/25/flex-message-simulator-redesign/" target="_blank" rel="noopener">
+      <span class="arrow">&#8599;</span> developers.line.biz/en/news/2026/11/25/flex-message-simulator-redesign
     </a>
   </div>
 
   <div class="archive">
     <span class="archive-label">過去の週報</span>
     <ul>
+      <li><a href="weeks/2026-11-23.html">第15回（2026年11月16日〜11月23日）</a></li>
       <li><a href="weeks/2026-11-16.html">第14回（2026年11月9日〜11月16日）</a></li>
       <li><a href="weeks/2026-11-09.html">第13回（2026年11月2日〜11月9日）</a></li>
       <li><a href="weeks/2026-11-02.html">第12回（2026年10月26日〜11月2日）</a></li>
@@ -381,8 +382,8 @@
   </div>
 
   <footer>
-    AIニュース週報 第15回<br>
-    2026年11月16日〜11月23日分
+    AIニュース週報 第16回<br>
+    2026年11月23日〜11月30日分
   </footer>
 
 </div>

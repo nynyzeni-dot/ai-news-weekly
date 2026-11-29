@@ -1,12 +1,12 @@
 {
-  "date": "2026-11-23",
+  "date": "2026-11-30",
   "count": 5,
-  "url": "https://nynyzeni-dot.github.io/ai-news-weekly/weeks/2026-11-23.html",
+  "url": "https://nynyzeni-dot.github.io/ai-news-weekly/weeks/2026-11-30.html",
   "items": [
-    {"title": "ルーティンと/loopの仕様変更、再設定が必要に", "why": "毎週自動で動かしてるクラウドのルーティンや/loopの自動タスクが、この更新をまたいで動いてるか確認し、止まってたら再設定する必要がある", "url": "https://code.claude.com/docs/en/changelog"},
-    {"title": "Claude Codeにグラフ自動描画「easel」追加", "why": "アンケート集計や顧客向け資料の数字を渡すだけで、Claude Codeがグラフを自動で描いてくれるようになる", "url": "https://code.claude.com/docs/en/changelog"},
-    {"title": "/code-review、バグ検出専用に変更", "why": "自作アプリのコードを/code-reviewでチェックする時、バグ指摘だけが返るようになり、整理やムダの削減を見たい時は/simplifyを使う必要がある", "url": "https://code.claude.com/docs/en/changelog"},
-    {"title": "ChatGPT、録音10分上限なしの文字起こし追加", "why": "議事録で長めの会議を録音する時、10分の上限がなくなり、ChatGPTでそのまま長時間の音声をリアルタイムに文字化できる", "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"},
-    {"title": "ChatGPTの資料ページ「Space」、Plusに拡大", "why": "顧客向け資料やLPの下書きを作る時、Plusプランでも共同編集できるインタラクティブなページをChatGPTでその場で作れるようになる", "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"}
+    {"title": "古いLIFF SDKに脆弱性、11月24日から制限", "why": "自作のLINE Bot/LIFFアプリで古いSDK(v2.20.0〜v2.31.0)を使っていたら、v2.31.1以降(できればv2.32.0)にすぐ上げておかないと11月24日以降動かなくなる", "url": "https://developers.line.biz/en/docs/liff/release-notes/"},
+    {"title": "artifactをMac/Windowsアプリ化できる機能", "why": "アンケート集計やダッシュボードのartifactを、チャットを開き直さずに手元の単体アプリとしてインストールして置いておけるようになる", "url": "https://claude.com/resources/articles/install-as-app"},
+    {"title": "MCPサーバーがskillを配れるように", "why": "Claude Codeで繋いでいるMCPサーバーが今後skillを配るようになれば、自分で書き起こさなくても`/`メニューからそのまま呼び出せるようになる", "url": "https://claude.com/resources/articles/skills-over-mcp-tasks-and-more"},
+    {"title": "ChatGPTのChat欄がGPT-6.2に切り替え", "why": "顧客向け資料やスクショ確認で使う通常のChat欄が自動でGPT-6.2に切り替わり、画像の読み取りや調べものの精度が上がる", "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"},
+    {"title": "Flex Messageシミュレーターがリニューアル", "why": "LINE BotのFlex Messageを作る時、ブラウザのシミュレーターで動画の見え方や送信先の切り替えが確認しやすくなり、本番前の確認作業が楽になる", "url": "https://developers.line.biz/en/news/2026/11/25/flex-message-simulator-redesign/"}
   ]
 }
