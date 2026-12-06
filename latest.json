@@ -1,12 +1,10 @@
 {
-  "date": "2026-11-30",
-  "count": 5,
-  "url": "https://nynyzeni-dot.github.io/ai-news-weekly/weeks/2026-11-30.html",
+  "date": "2026-12-07",
+  "count": 3,
+  "url": "https://nynyzeni-dot.github.io/ai-news-weekly/weeks/2026-12-07.html",
   "items": [
-    {"title": "古いLIFF SDKに脆弱性、11月24日から制限", "why": "自作のLINE Bot/LIFFアプリで古いSDK(v2.20.0〜v2.31.0)を使っていたら、v2.31.1以降(できればv2.32.0)にすぐ上げておかないと11月24日以降動かなくなる", "url": "https://developers.line.biz/en/docs/liff/release-notes/"},
-    {"title": "artifactをMac/Windowsアプリ化できる機能", "why": "アンケート集計やダッシュボードのartifactを、チャットを開き直さずに手元の単体アプリとしてインストールして置いておけるようになる", "url": "https://claude.com/resources/articles/install-as-app"},
-    {"title": "MCPサーバーがskillを配れるように", "why": "Claude Codeで繋いでいるMCPサーバーが今後skillを配るようになれば、自分で書き起こさなくても`/`メニューからそのまま呼び出せるようになる", "url": "https://claude.com/resources/articles/skills-over-mcp-tasks-and-more"},
-    {"title": "ChatGPTのChat欄がGPT-6.2に切り替え", "why": "顧客向け資料やスクショ確認で使う通常のChat欄が自動でGPT-6.2に切り替わり、画像の読み取りや調べものの精度が上がる", "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"},
-    {"title": "Flex Messageシミュレーターがリニューアル", "why": "LINE BotのFlex Messageを作る時、ブラウザのシミュレーターで動画の見え方や送信先の切り替えが確認しやすくなり、本番前の確認作業が楽になる", "url": "https://developers.line.biz/en/news/2026/11/25/flex-message-simulator-redesign/"}
+    {"title": "LINEクーポン、獲得日基準の期限設定が可能に", "why": "サロンのリピート促進クーポンを「獲得から◯日間」という期限で組めるようになった", "url": "https://developers.line.biz/en/news/2026/12/03/coupon-validity-period/"},
+    {"title": "claude -p、安全判断不能時にエラー終了に", "why": "VPSの自動化スクリプトや無人ルーティンがauto mode判断不能時に黙って進まずエラー終了するようになった。止めたくなければ環境変数の設定が要る", "url": "https://code.claude.com/docs/en/changelog"},
+    {"title": "Claude Code、自動要約のタイミングが早期化", "why": "長時間のClaude Code作業で自動要約が入るタイミングが早まった。元に戻すには/autocompact 1Mを指定する", "url": "https://code.claude.com/docs/en/changelog"}
   ]
 }
