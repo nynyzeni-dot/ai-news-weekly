@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>AIニュース週報 第18回｜2026.12.07-12.14</title>
+<style>
+  :root {
+    --main: #D4722A;
+    --sub: #C25F18;
+    --accent: #F5C28A;
+    --text-brand: #A85513;
+    --bg: #FDFAF5;
+    --bg-card: #FFFFFF;
+    --bg-card2: #F7F1E8;
+    --border: #E5DACB;
+    --text: #3A3229;
+    --text-dim: #6B6157;
+    --text-faint: #938779;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: hidden;
+    width: 100%;
+  }
+  img, svg { max-width: 100%; }
+  .wrap {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 20px 16px 56px;
+    width: 100%;
+  }
+
+  /* ヘッダー */
+  header {
+    padding: 4px 0 20px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 22px;
+  }
+  .kicker {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #1A0F06;
+    background: linear-gradient(135deg, var(--main), var(--sub));
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-size: 22px;
+    line-height: 1.4;
+    margin: 0 0 8px;
+    color: var(--text);
+    font-weight: 800;
+  }
+  h1 .accent { color: var(--text-brand); }
+  .period {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin: 0;
+  }
+
+  /* 今週の一言まとめ */
+  .summary-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--sub);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 28px;
+    box-shadow: 0 1px 3px rgba(58,50,41,.08);
+  }
+  .summary-box .label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-brand);
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+    display: block;
+  }
+  .summary-box p {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.85;
+    color: var(--text);
+  }
+
+  /* セクション見出し（一覧） */
+  .toc {
+    font-size: 12px;
+    color: var(--text-faint);
+    margin: 0 0 24px;
+    line-height: 1.6;
+  }
+
+  /* カード */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 16px;
+    margin-bottom: 18px;
+    position: relative;
+    box-shadow: 0 1px 3px rgba(58,50,41,.08);
+  }
+  .card.high {
+    border-left: 4px solid var(--main);
+    background: var(--bg-card2);
+  }
+  .card.mid {
+    border-left: 4px solid var(--border);
+  }
+
+  .badge-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 20px;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+  .badge.high {
+    background: var(--main);
+    color: #1A0F06;
+  }
+  .badge.mid {
+    background: transparent;
+    color: var(--text-dim);
+    border: 1px solid var(--border);
+  }
+  .date {
+    font-size: 11px;
+    color: var(--text-faint);
+  }
+
+  .card h2 {
+    font-size: 16.5px;
+    line-height: 1.5;
+    margin: 0 0 14px;
+    color: var(--text);
+    font-weight: 700;
+  }
+
+  .block {
+    margin-bottom: 12px;
+  }
+  .block:last-of-type {
+    margin-bottom: 14px;
+  }
+  .block .h {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text-brand);
+    margin: 0 0 5px;
+    letter-spacing: 0.03em;
+  }
+  .card.mid .block .h {
+    color: var(--text-brand);
+  }
+  .block p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--text-dim);
+  }
+
+  .source-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    color: var(--text-brand);
+    text-decoration: underline;
+    border-top: 1px solid var(--border);
+    padding-top: 10px;
+    margin-top: 4px;
+    word-break: break-all;
+  }
+  .source-link:active,
+  .source-link:hover {
+    color: var(--main);
+  }
+  .source-link .arrow {
+    flex-shrink: 0;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    font-size: 11.5px;
+    color: var(--text-faint);
+    line-height: 1.8;
+  }
+
+  @media (min-width: 480px) {
+    h1 { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="kicker">AIニュース週報 ／ 第18回</span>
+    <h1>今週のAI動向<br><span class="accent">2026年12月7日〜12月14日</span></h1>
+    <p class="period">全4件・重要度高2件／中2件</p>
+  </header>
+
+  <div class="summary-box">
+    <span class="label">今週の一言まとめ</span>
+    <p>今週はGoogleとCohereから文字起こし系の新モデルが立て続けに出て、議事録起こしの選択肢が増えた週やな。Claude Code側は`claude -p`が別アカウントのセッションを黙って続けんようになったから、複数アカウントで自動化組んでる人は`--allow-account-switch`を自分で足しとかなあかん。ChatGPT側はAstraがスケッチからサイトの叩き台を作れるようになったんで、LPのラフ案作りにそのまま使えるで。</p>
+  </div>
+
+  <!-- 1: 高 -->
+  <div class="card high">
+    <div class="badge-row">
+      <span class="badge high">重要度：高</span>
+      <span class="date">2026-12-09</span>
+    </div>
+    <h2>claude -p、別アカウント継続前に停止するように</h2>
+    <div class="block">
+      <p class="h">何があったか</p>
+      <p>12月9日のClaude Codeアップデートで、`claude -p`（＝ターミナルから一度だけ指示して自動で処理させる使い方のこと）が、今の実行アカウントやAPIキーとは別のアカウント・キーのセッションをそのまま続けようとすると、そこで一旦停止するようになった。続けさせたい場合は`--allow-account-switch`を自分で指定する必要がある。</p>
+    </div>
+    <div class="block">
+      <p class="h">何ができるようになるか</p>
+      <p>この週報のように`claude -p`・SDKをVPS上で使って自作した自動化スクリプトが、複数のアカウントやAPIキーを使い分けている場合、今後は黙って別アカウントに切り替わらずそこで止まるようになると分かり、切り替えさせたいときは事前に`--allow-account-switch`を自分で付けておく必要があると判断できる。</p>
+    </div>
+    <a class="source-link" href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">
+      <span class="arrow">&#8599;</span> code.claude.com/docs/en/changelog
+    </a>
+  </div>
+
+  <!-- 2: 高 -->
+  <div class="card high">
+    <div class="badge-row">
+      <span class="badge high">重要度：高</span>
+      <span class="date">2026-12-10</span>
+    </div>
+    <h2>Google、長尺対応の文字起こしAI「Gemini Transcribe」発表</h2>
+    <div class="block">
+      <p class="h">何があったか</p>
+      <p>12月10日、Googleが新しい文字起こしモデル「Gemini Transcribe Live 1」（リアルタイム用・88言語対応）と「Gemini Transcribe 1」（録音済み音声の一括処理用・93言語対応）を発表した。Transcribe 1は最大8時間の録音をまとめて処理でき、専門用語などのカスタム単語（＝聞き取ってほしい固有名詞をあらかじめ登録しておける仕組みのこと）を最大1000件まで登録できる。どちらもGemini APIとGoogle AI Studioから呼び出せる。</p>
+    </div>
+    <div class="block">
+      <p class="h">何ができるようになるか</p>
+      <p>議事録づくりで長時間録音した会議音声を、自分で作っているFastAPIアプリなどからGemini APIに直接投げて文字起こしできるようになり、美容室業界特有の技術名・商品名などをカスタム単語として登録しておけば、聞き取り精度も自分で底上げできる。</p>
+    </div>
+    <a class="source-link" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/" target="_blank" rel="noopener">
+      <span class="arrow">&#8599;</span> blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1
+    </a>
+  </div>
+
+  <!-- 3: 中 -->
+  <div class="card mid">
+    <div class="badge-row">
+      <span class="badge mid">重要度：中</span>
+      <span class="date">2026-12-11</span>
+    </div>
+    <h2>ChatGPT「Astra」、スケッチからサイト作成に対応</h2>
+    <div class="block">
+      <p class="h">何があったか</p>
+      <p>12月11日、OpenAIがChatGPT内のAstra（＝コーディングやデザイン寄りの作業に強いモデルのこと）を「GPT-6.3 Astra」に更新した。公式リリースノートによると、スケッチからレスポンシブなウェブサイトを作ったり、2つの資料（レポート）を比較したりできるとされる。Plus・Pro・Business・Enterprise・Eduの各プランに順次展開中。</p>
+    </div>
+    <div class="block">
+      <p class="h">何ができるようになるか</p>
+      <p>顧客向けLPや資料のラフ案を、手描きのスケッチや画像からその場でレスポンシブなウェブページの叩き台として作れるようになったり、アンケート結果など2つの資料を並べて比較させたりできるようになり、LP制作・資料作成の下書き段階の手間が減る。</p>
+    </div>
+    <a class="source-link" href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes" target="_blank" rel="noopener">
+      <span class="arrow">&#8599;</span> help.openai.com/en/articles/6825453-chatgpt-release-notes
+    </a>
+  </div>
+
+  <!-- 4: 中 -->
+  <div class="card mid">
+    <div class="badge-row">
+      <span class="badge mid">重要度：中</span>
+      <span class="date">2026-12-07</span>
+    </div>
+    <h2>Cohere、オープンウェイトの文字起こしAI「Transcribe 2」公開</h2>
+    <div class="block">
+      <p class="h">何があったか</p>
+      <p>12月7日、Cohereがオープンウェイト（＝モデルの実体を無料で持ち出して自分の環境で動かせること）の音声認識モデル「Transcribe 2」（約20億パラメータ）と、軽量版「Transcribe 2 Nano」（約4.5億パラメータ）を公開した。Apache 2.0ライセンスでHugging Faceから重みを入手でき、Cohere自身のAPIやOpenRouter経由でも呼び出せる。日本語を含む14言語に対応し、単語単位のタイムスタンプや自動言語検出も付く。</p>
+    </div>
+    <div class="block">
+      <p class="h">何ができるようになるか</p>
+      <p>議事録・文字起こしの処理を、重めのクラウドAPIに頼らず、軽量版のNanoを自分のVPS上にHugging Face経由で置いて動かしたり、OpenRouter経由で秒単位の従量課金で呼び出したりできるようになり、コストを抑えた自前の文字起こし環境を組みやすくなる。</p>
+    </div>
+    <a class="source-link" href="https://cohere.com/blog/transcribe-2" target="_blank" rel="noopener">
+      <span class="arrow">&#8599;</span> cohere.com/blog/transcribe-2
+    </a>
+  </div>
+
+  <footer>
+    AIニュース週報 第18回<br>
+    2026年12月7日〜12月14日分
+  </footer>
+
+</div>
+</body>
+</html>

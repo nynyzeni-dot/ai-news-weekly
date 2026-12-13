@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>AIニュース週報 第17回｜2026.11.30-12.07</title>
+<title>AIニュース週報 第18回｜2026.12.07-12.14</title>
 <style>
   :root {
     --main: #D4722A;
@@ -250,33 +250,33 @@
 <div class="wrap">
 
   <header>
-    <span class="kicker">AIニュース週報 ／ 第17回</span>
-    <h1>今週のAI動向<br><span class="accent">2026年11月30日〜12月7日</span></h1>
-    <p class="period">全3件・重要度高2件／中1件</p>
+    <span class="kicker">AIニュース週報 ／ 第18回</span>
+    <h1>今週のAI動向<br><span class="accent">2026年12月7日〜12月14日</span></h1>
+    <p class="period">全4件・重要度高2件／中2件</p>
   </header>
 
   <div class="summary-box">
     <span class="label">今週の一言まとめ</span>
-    <p>今週は派手なニュースは無かったけど、地味に効くのが2つ固まった週やな。LINEのクーポンに「獲得してから◯日間」っていう期限指定が増えたんは、サロンのリピート施策にそのまま使えるやつや。Claude Code側は`claude -p`やSDKがauto modeの判断待ちで黙って進まずエラー終了するようになったんが要注意で、この週報みたいな無人ルーティンやVPSの自動化スクリプト組んでる人は一回挙動を確認した方がええで。</p>
+    <p>今週はGoogleとCohereから文字起こし系の新モデルが立て続けに出て、議事録起こしの選択肢が増えた週やな。Claude Code側は`claude -p`が別アカウントのセッションを黙って続けんようになったから、複数アカウントで自動化組んでる人は`--allow-account-switch`を自分で足しとかなあかん。ChatGPT側はAstraがスケッチからサイトの叩き台を作れるようになったんで、LPのラフ案作りにそのまま使えるで。</p>
   </div>
 
   <!-- 1: 高 -->
   <div class="card high">
     <div class="badge-row">
       <span class="badge high">重要度：高</span>
-      <span class="date">2026-12-03</span>
+      <span class="date">2026-12-09</span>
     </div>
-    <h2>LINEクーポン、獲得日基準の期限設定が可能に</h2>
+    <h2>claude -p、別アカウント継続前に停止するように</h2>
     <div class="block">
       <p class="h">何があったか</p>
-      <p>LINEが2026年12月3日、Messaging API（＝LINE Botを外部のプログラムから操作するための窓口のこと）でクーポンを作る際、有効期限を固定の終了日時だけでなく、ユーザーがクーポンを獲得した日からの日数（`expirationDay`）でも指定できるようにした。獲得の受付終了日（`acquireEndTimestamp`）と組み合わせることもできる。</p>
+      <p>12月9日のClaude Codeアップデートで、`claude -p`（＝ターミナルから一度だけ指示して自動で処理させる使い方のこと）が、今の実行アカウントやAPIキーとは別のアカウント・キーのセッションをそのまま続けようとすると、そこで一旦停止するようになった。続けさせたい場合は`--allow-account-switch`を自分で指定する必要がある。</p>
     </div>
     <div class="block">
       <p class="h">何ができるようになるか</p>
-      <p>LINE Bot運用でクライアント（美容室）向けのリピート促進クーポンを配るとき、「獲得した日から2週間だけ使える」のような期限を自分で組めるようになり、キャンペーンのたびに終了日時を計算して打ち直す手間が減る。</p>
+      <p>この週報のように`claude -p`・SDKをVPS上で使って自作した自動化スクリプトが、複数のアカウントやAPIキーを使い分けている場合、今後は黙って別アカウントに切り替わらずそこで止まるようになると分かり、切り替えさせたいときは事前に`--allow-account-switch`を自分で付けておく必要があると判断できる。</p>
     </div>
-    <a class="source-link" href="https://developers.line.biz/en/news/2026/12/03/coupon-validity-period/" target="_blank" rel="noopener">
-      <span class="arrow">&#8599;</span> developers.line.biz/en/news/2026/12/03/coupon-validity-period
+    <a class="source-link" href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">
+      <span class="arrow">&#8599;</span> code.claude.com/docs/en/changelog
     </a>
   </div>
 
@@ -284,19 +284,19 @@
   <div class="card high">
     <div class="badge-row">
       <span class="badge high">重要度：高</span>
-      <span class="date">2026-12-04</span>
+      <span class="date">2026-12-10</span>
     </div>
-    <h2>claude -p、安全判断不能時にエラー終了に</h2>
+    <h2>Google、長尺対応の文字起こしAI「Gemini Transcribe」発表</h2>
     <div class="block">
       <p class="h">何があったか</p>
-      <p>12月4日のClaude Codeアップデートで、`claude -p`（＝ターミナルから一度だけ指示して自動で処理させる使い方のこと）やSDK経由の実行中に、auto mode（＝実行する操作が安全かどうかをClaudeが自動で判定する仕組みのこと）がその場で安全性を判断できなかった場合、今後は`is_error: true`を返してエラー終了（終了コード1）するようになった。元の挙動に戻したい場合は環境変数`CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1`を自分で設定する必要がある。</p>
+      <p>12月10日、Googleが新しい文字起こしモデル「Gemini Transcribe Live 1」（リアルタイム用・88言語対応）と「Gemini Transcribe 1」（録音済み音声の一括処理用・93言語対応）を発表した。Transcribe 1は最大8時間の録音をまとめて処理でき、専門用語などのカスタム単語（＝聞き取ってほしい固有名詞をあらかじめ登録しておける仕組みのこと）を最大1000件まで登録できる。どちらもGemini APIとGoogle AI Studioから呼び出せる。</p>
     </div>
     <div class="block">
       <p class="h">何ができるようになるか</p>
-      <p>この週報のように毎週無人で動いているクラウドのルーティンや、VPS上で`claude -p`・SDKを使って自作した自動化スクリプトが、auto modeが判断に迷うアクションに当たったとき、今後は黙って進まずエラーで止まるようになると分かり、止めたくない場合は上の環境変数を事前に設定しておく必要があると判断できる。</p>
+      <p>議事録づくりで長時間録音した会議音声を、自分で作っているFastAPIアプリなどからGemini APIに直接投げて文字起こしできるようになり、美容室業界特有の技術名・商品名などをカスタム単語として登録しておけば、聞き取り精度も自分で底上げできる。</p>
     </div>
-    <a class="source-link" href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">
-      <span class="arrow">&#8599;</span> code.claude.com/docs/en/changelog
+    <a class="source-link" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/" target="_blank" rel="noopener">
+      <span class="arrow">&#8599;</span> blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1
     </a>
   </div>
 
@@ -304,25 +304,46 @@
   <div class="card mid">
     <div class="badge-row">
       <span class="badge mid">重要度：中</span>
-      <span class="date">2026-12-01</span>
+      <span class="date">2026-12-11</span>
     </div>
-    <h2>Claude Code、自動要約のタイミングが早期化</h2>
+    <h2>ChatGPT「Astra」、スケッチからサイト作成に対応</h2>
     <div class="block">
       <p class="h">何があったか</p>
-      <p>12月1日のClaude Codeアップデートで、1Mトークン（＝一度にClaudeに読ませられる文章量の上限のこと）対応モデルを使っているときの自動要約（auto-compact＝会話が長くなった分を自動で要約して圧縮する仕組みのこと）が入るタイミングが、これまでの上限付近から40万トークン付近に早まった。元の挙動に戻したい場合は`/autocompact 1M`を自分で指定する必要がある。</p>
+      <p>12月11日、OpenAIがChatGPT内のAstra（＝コーディングやデザイン寄りの作業に強いモデルのこと）を「GPT-6.3 Astra」に更新した。公式リリースノートによると、スケッチからレスポンシブなウェブサイトを作ったり、2つの資料（レポート）を比較したりできるとされる。Plus・Pro・Business・Enterprise・Eduの各プランに順次展開中。</p>
     </div>
     <div class="block">
       <p class="h">何ができるようになるか</p>
-      <p>Next.jsやFastAPIの自作アプリ開発でClaude Codeを長時間使い続けるとき、今後はこれまでより早い段階で会話が自動的に要約されるようになると分かり、最初の指示や細かいやり取りを長く覚えたままにしたい場合は`/autocompact 1M`を自分で設定しておく必要があると判断できる。</p>
+      <p>顧客向けLPや資料のラフ案を、手描きのスケッチや画像からその場でレスポンシブなウェブページの叩き台として作れるようになったり、アンケート結果など2つの資料を並べて比較させたりできるようになり、LP制作・資料作成の下書き段階の手間が減る。</p>
     </div>
-    <a class="source-link" href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">
-      <span class="arrow">&#8599;</span> code.claude.com/docs/en/changelog
+    <a class="source-link" href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes" target="_blank" rel="noopener">
+      <span class="arrow">&#8599;</span> help.openai.com/en/articles/6825453-chatgpt-release-notes
+    </a>
+  </div>
+
+  <!-- 4: 中 -->
+  <div class="card mid">
+    <div class="badge-row">
+      <span class="badge mid">重要度：中</span>
+      <span class="date">2026-12-07</span>
+    </div>
+    <h2>Cohere、オープンウェイトの文字起こしAI「Transcribe 2」公開</h2>
+    <div class="block">
+      <p class="h">何があったか</p>
+      <p>12月7日、Cohereがオープンウェイト（＝モデルの実体を無料で持ち出して自分の環境で動かせること）の音声認識モデル「Transcribe 2」（約20億パラメータ）と、軽量版「Transcribe 2 Nano」（約4.5億パラメータ）を公開した。Apache 2.0ライセンスでHugging Faceから重みを入手でき、Cohere自身のAPIやOpenRouter経由でも呼び出せる。日本語を含む14言語に対応し、単語単位のタイムスタンプや自動言語検出も付く。</p>
+    </div>
+    <div class="block">
+      <p class="h">何ができるようになるか</p>
+      <p>議事録・文字起こしの処理を、重めのクラウドAPIに頼らず、軽量版のNanoを自分のVPS上にHugging Face経由で置いて動かしたり、OpenRouter経由で秒単位の従量課金で呼び出したりできるようになり、コストを抑えた自前の文字起こし環境を組みやすくなる。</p>
+    </div>
+    <a class="source-link" href="https://cohere.com/blog/transcribe-2" target="_blank" rel="noopener">
+      <span class="arrow">&#8599;</span> cohere.com/blog/transcribe-2
     </a>
   </div>
 
   <div class="archive">
     <span class="archive-label">過去の週報</span>
     <ul>
+      <li><a href="weeks/2026-12-07.html">第17回（2026年11月30日〜12月7日）</a></li>
       <li><a href="weeks/2026-11-30.html">第16回（2026年11月23日〜11月30日）</a></li>
       <li><a href="weeks/2026-11-23.html">第15回（2026年11月16日〜11月23日）</a></li>
       <li><a href="weeks/2026-11-16.html">第14回（2026年11月9日〜11月16日）</a></li>
@@ -343,8 +364,8 @@
   </div>
 
   <footer>
-    AIニュース週報 第17回<br>
-    2026年11月30日〜12月7日分
+    AIニュース週報 第18回<br>
+    2026年12月7日〜12月14日分
   </footer>
 
 </div>

@@ -1,10 +1,11 @@
 {
-  "date": "2026-12-07",
-  "count": 3,
-  "url": "https://nynyzeni-dot.github.io/ai-news-weekly/weeks/2026-12-07.html",
+  "date": "2026-12-14",
+  "count": 4,
+  "url": "https://nynyzeni-dot.github.io/ai-news-weekly/weeks/2026-12-14.html",
   "items": [
-    {"title": "LINEクーポン、獲得日基準の期限設定が可能に", "why": "サロンのリピート促進クーポンを「獲得から◯日間」という期限で組めるようになった", "url": "https://developers.line.biz/en/news/2026/12/03/coupon-validity-period/"},
-    {"title": "claude -p、安全判断不能時にエラー終了に", "why": "VPSの自動化スクリプトや無人ルーティンがauto mode判断不能時に黙って進まずエラー終了するようになった。止めたくなければ環境変数の設定が要る", "url": "https://code.claude.com/docs/en/changelog"},
-    {"title": "Claude Code、自動要約のタイミングが早期化", "why": "長時間のClaude Code作業で自動要約が入るタイミングが早まった。元に戻すには/autocompact 1Mを指定する", "url": "https://code.claude.com/docs/en/changelog"}
+    {"title": "claude -p、別アカウント継続前に停止するように", "why": "複数アカウント・APIキーを使い分ける自動化スクリプトは、今後は黙って切り替わらず止まる。続けさせるには--allow-account-switchが要る", "url": "https://code.claude.com/docs/en/changelog"},
+    {"title": "Google、長尺対応の文字起こしAI「Gemini Transcribe」発表", "why": "最大8時間の録音をAPIで文字起こしでき、業界特有の固有名詞もカスタム単語として登録できる", "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"},
+    {"title": "ChatGPT「Astra」、スケッチからサイト作成に対応", "why": "スケッチや画像からLPの叩き台をレスポンシブなウェブページとして作れ、2つの資料の比較もできる", "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"},
+    {"title": "Cohere、オープンウェイトの文字起こしAI「Transcribe 2」公開", "why": "軽量版NanoをVPSに自分で置くかOpenRouter経由で秒単位課金で呼び出せ、コストを抑えた文字起こし環境を組める", "url": "https://cohere.com/blog/transcribe-2"}
   ]
 }
