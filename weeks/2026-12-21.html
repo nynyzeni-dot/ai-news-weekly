@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>AIニュース週報 第19回｜2026.12.14-12.21</title>
+<style>
+  :root {
+    --main: #D4722A;
+    --sub: #C25F18;
+    --accent: #F5C28A;
+    --text-brand: #A85513;
+    --bg: #FDFAF5;
+    --bg-card: #FFFFFF;
+    --bg-card2: #F7F1E8;
+    --border: #E5DACB;
+    --text: #3A3229;
+    --text-dim: #6B6157;
+    --text-faint: #938779;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: hidden;
+    width: 100%;
+  }
+  img, svg { max-width: 100%; }
+  .wrap {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 20px 16px 56px;
+    width: 100%;
+  }
+
+  /* ヘッダー */
+  header {
+    padding: 4px 0 20px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 22px;
+  }
+  .kicker {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #1A0F06;
+    background: linear-gradient(135deg, var(--main), var(--sub));
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-size: 22px;
+    line-height: 1.4;
+    margin: 0 0 8px;
+    color: var(--text);
+    font-weight: 800;
+  }
+  h1 .accent { color: var(--text-brand); }
+  .period {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin: 0;
+  }
+
+  /* 今週の一言まとめ */
+  .summary-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--sub);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 28px;
+    box-shadow: 0 1px 3px rgba(58,50,41,.08);
+  }
+  .summary-box .label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-brand);
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+    display: block;
+  }
+  .summary-box p {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.85;
+    color: var(--text);
+  }
+
+  /* セクション見出し（一覧） */
+  .toc {
+    font-size: 12px;
+    color: var(--text-faint);
+    margin: 0 0 24px;
+    line-height: 1.6;
+  }
+
+  /* カード */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 16px;
+    margin-bottom: 18px;
+    position: relative;
+    box-shadow: 0 1px 3px rgba(58,50,41,.08);
+  }
+  .card.high {
+    border-left: 4px solid var(--main);
+    background: var(--bg-card2);
+  }
+  .card.mid {
+    border-left: 4px solid var(--border);
+  }
+
+  .badge-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 20px;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+  .badge.high {
+    background: var(--main);
+    color: #1A0F06;
+  }
+  .badge.mid {
+    background: transparent;
+    color: var(--text-dim);
+    border: 1px solid var(--border);
+  }
+  .date {
+    font-size: 11px;
+    color: var(--text-faint);
+  }
+
+  .card h2 {
+    font-size: 16.5px;
+    line-height: 1.5;
+    margin: 0 0 14px;
+    color: var(--text);
+    font-weight: 700;
+  }
+
+  .block {
+    margin-bottom: 12px;
+  }
+  .block:last-of-type {
+    margin-bottom: 14px;
+  }
+  .block .h {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text-brand);
+    margin: 0 0 5px;
+    letter-spacing: 0.03em;
+  }
+  .card.mid .block .h {
+    color: var(--text-brand);
+  }
+  .block p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--text-dim);
+  }
+
+  .source-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    color: var(--text-brand);
+    text-decoration: underline;
+    border-top: 1px solid var(--border);
+    padding-top: 10px;
+    margin-top: 4px;
+    word-break: break-all;
+  }
+  .source-link:active,
+  .source-link:hover {
+    color: var(--main);
+  }
+  .source-link .arrow {
+    flex-shrink: 0;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    font-size: 11.5px;
+    color: var(--text-faint);
+    line-height: 1.8;
+  }
+
+  @media (min-width: 480px) {
+    h1 { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="kicker">AIニュース週報 ／ 第19回</span>
+    <h1>今週のAI動向<br><span class="accent">2026年12月14日〜12月21日</span></h1>
+    <p class="period">全7件・重要度高3件／中4件</p>
+  </header>
+
+  <div class="summary-box">
+    <span class="label">今週の一言まとめ</span>
+    <p>今週はClaude Code側の変更が地味に効く週やったな。`rm`で全消しする事故を防ぐガードが入ったんは無人運用してる身としては地味に安心やし、`git status`すらauto mode以外やと一旦止まるようになったから、このVPSの自動化スクリプトも挙動を一回見直した方がええで。あとhiggsfieldに漫画からそのまま音声付きアニメを作れる「Anime Studio」が来たんは、無声の漫画リールの次の一手として試す価値あるやつや。</p>
+  </div>
+
+  <!-- 1: 高 -->
+  <div class="card high">
+    <div class="badge-row">
+      <span class="badge high">重要度：高</span>
+      <span class="date">2026-12-14</span>
+    </div>
+    <h2>Claude Code、全ディスク削除のrmを拒否するガード追加</h2>
+    <div class="block">
+      <p class="h">何があったか</p>
+      <p>12月14日のClaude Codeアップデート（バージョン2.1.347）で、macOS・Linux・WSL上で、スクリプト経由も含めてホームフォルダ・ディスク全体・OSの主要なシステムフォルダをまるごと`rm`（＝ファイルやフォルダを削除するコマンドのこと）しようとする操作を拒否するチェックが追加された。セルフホストのランナーや、一時的な設定フォルダを使っている場合は対象外。</p>
+    </div>
+    <div class="block">
+      <p class="h">何ができるようになるか</p>
+      <p>この週報のように`claude -p`をVPS上で無人実行している自動化スクリプトが、何かの拍子にホームディレクトリやディスク全体を消すコマンドを組んでしまっても、今後はClaude Code側で止めてくれるようになり、無人運用中の致命的な自爆事故を自分で防げると分かる。</p>
+    </div>
+    <a class="source-link" href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">
+      <span class="arrow">&#8599;</span> code.claude.com/docs/en/changelog
+    </a>
+  </div>
+
+  <!-- 2: 高 -->
+  <div class="card high">
+    <div class="badge-row">
+      <span class="badge high">重要度：高</span>
+      <span class="date">2026-12-16</span>
+    </div>
+    <h2>Claude Code、git statusも無断実行できなくなる</h2>
+    <div class="block">
+      <p class="h">何があったか</p>
+      <p>12月16日のアップデート（2.1.349）で、`git status`・`diff`・`log`（＝リポジトリの状態や差分・履歴を見るコマンドのこと）が、信頼済みフォルダがリポジトリの内側だけの場合、以後は実行前に確認を求めるようになった。auto mode（＝操作の安全性をClaudeが自動判定して進める仕組みのこと）では引き続き自動で進む。リポジトリのトップフォルダを信頼させるか、ホームが対象なら`--add-dir ~`を使えば従来どおり自動で進められる。同じバージョンで、1セッション内で同時に動けるサブエージェント数の既定値も20から64（メモリ4GB以下のマシンでは32）に引き上げられた。</p>
+    </div>
+    <div class="block">
+      <p class="h">何ができるようになるか</p>
+      <p>この週報のようにauto mode以外の設定で`claude -p`を無人実行している自動化スクリプトが、今後は`git status`や`diff`を叩くたびに止まる可能性があると分かり、止めたくなければリポジトリのトップフォルダを信頼させておくか`--add-dir`を自分で設定しておく必要があると判断できる。あわせて、VPSのメモリが4GB以下か以上かで、同時に動かせるサブエージェントの数の目安も変わったと分かる。</p>
+    </div>
+    <a class="source-link" href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">
+      <span class="arrow">&#8599;</span> code.claude.com/docs/en/changelog
+    </a>
+  </div>
+
+  <!-- 3: 高 -->
+  <div class="card high">
+    <div class="badge-row">
+      <span class="badge high">重要度：高</span>
+      <span class="date">2026-12-19</span>
+    </div>
+    <h2>higgsfieldに漫画→音声付きアニメ化の新機能</h2>
+    <div class="block">
+      <p class="h">何があったか</p>
+      <p>12月19日、higgsfieldが新機能「Anime Studio」を追加した。スクリプト（PDF・TXT・Fountain形式など）、漫画のコマ画像、またはアイデアの一文から、3〜45秒のアニメシーン（480pまたは1080p、日本語または英語の音声付き）を生成できる。higgsfieldのMCP（＝ClaudeやChatGPTからhiggsfieldの機能をコマンドで呼び出せる仕組みのこと）経由で、Claude Codeからコマンド一つで台本作成からプロジェクト構築まで任せることもできる。</p>
+    </div>
+    <div class="block">
+      <p class="h">何ができるようになるか</p>
+      <p>いつも使っとるhiggsfield（soul_2の契約枠）の中で、今の無声・文字読ませ型の漫画リールとは別に、同じ漫画のコマ画像を読み込ませて音声付きの短いアニメ動画を試作できるようになり、Claude Codeからコマンドで台本作りごと任せられると分かる。</p>
+    </div>
+    <a class="source-link" href="https://higgsfield.ai/anime-studio-intro" target="_blank" rel="noopener">
+      <span class="arrow">&#8599;</span> higgsfield.ai/anime-studio-intro
+    </a>
+  </div>
+
+  <!-- 4: 中 -->
+  <div class="card mid">
+    <div class="badge-row">
+      <span class="badge mid">重要度：中</span>
+      <span class="date">2026-12-14</span>
+    </div>
+    <h2>ChatGPT、Chat欄とWork欄が1つに統合</h2>
+    <div class="block">
+      <p class="h">何があったか</p>
+      <p>12月14日、OpenAIがChatGPTの通常のChat欄と、込み入った作業向けのWork欄を1つの会話に統合した。複雑な指示を出すと、Instant（＝即答モードのこと）から自動でより深く考えるモードに切り替わり、そのモード以上であればどの会話でもファイルの作成・編集やWeb操作ができるようになる。Plus・Pro・Business向けに展開中（Enterpriseはベータ）。Codexは引き続き別画面のまま。</p>
+    </div>
+    <div class="block">
+      <p class="h">何ができるようになるか</p>
+      <p>顧客向け資料の下書きや調べものでChatGPTを使うとき、今後はChat欄・Work欄をわざわざ使い分けなくても、同じ会話の中で込み入った指示を出せば自動でファイル編集やWeb操作ができるモードに切り替わるようになり、タブの切り替えの手間が減ると分かる。</p>
+    </div>
+    <a class="source-link" href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes" target="_blank" rel="noopener">
+      <span class="arrow">&#8599;</span> help.openai.com/en/articles/6825453-chatgpt-release-notes
+    </a>
+  </div>
+
+  <!-- 5: 中 -->
+  <div class="card mid">
+    <div class="badge-row">
+      <span class="badge mid">重要度：中</span>
+      <span class="date">2026-12-16</span>
+    </div>
+    <h2>LINE WORKS AiNote、Outlook連携とPC録音アプリ追加</h2>
+    <div class="block">
+      <p class="h">何があったか</p>
+      <p>12月16日、LINE WORKSが議事録AIツール「AiNote」を更新し、Microsoft Outlookのカレンダーと連携できるようにした。Outlookの予定を基に自動で録音し、参加者へ自動共有もでき、個人のMicrosoftアカウントでも使える。あわせて、会議に録音ボットを参加させずにPCから直接音声を録音できるWindows・Mac向けアプリも追加され、オフライン時は録音を続けて復旧後に自動アップロードする。Zoom・Teams・Webex・LINE WORKSのデスクトップアプリでの自動録音にも対応する。Solo〜Enterpriseの各プランで利用可。</p>
+    </div>
+    <div class="block">
+      <p class="h">何ができるようになるか</p>
+      <p>複数店舗を抱える美容室グループのクライアントが、店舗間の定例会議の議事録を、LINE WORKSを契約すればOutlookの予定と連携させて自動で録音・共有させたり、PCから直接録音したりできるようになり、組織運営向けの具体的な提案材料として挙げられると分かる。</p>
+    </div>
+    <a class="source-link" href="https://line-works.com/pr/20261216/" target="_blank" rel="noopener">
+      <span class="arrow">&#8599;</span> line-works.com/pr/20261216
+    </a>
+  </div>
+
+  <!-- 6: 中 -->
+  <div class="card mid">
+    <div class="badge-row">
+      <span class="badge mid">重要度：中</span>
+      <span class="date">2026-12-15</span>
+    </div>
+    <h2>Claude Codeの/code-review、既定で軽微な指摘を非表示に</h2>
+    <div class="block">
+      <p class="h">何があったか</p>
+      <p>12月15日のアップデート（2.1.348）で、ターミナルとクラウドの`/code-review`（Opus 5.5・Fableのmax effort未満）が、既定では見落とされたバグだけを探し、軽微な指摘（nit）は表示しなくなった。軽微な指摘や既存の問題も見たい場合は`--include-nits`または`--include-pre-existing`を付ける必要がある。12月17日のアップデートで、同じ変更が`claude -p`やVS Codeにも広がった。</p>
+    </div>
+    <div class="block">
+      <p class="h">何ができるようになるか</p>
+      <p>自作のNext.js・FastAPIアプリの開発で`/code-review`を使うとき、今後は既定で見落としたバグだけに絞った結果が返ってくるようになると分かり、従来のように軽微な指摘も細かく見たい場合は自分で`--include-nits`を付ける必要があると判断できる。</p>
+    </div>
+    <a class="source-link" href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">
+      <span class="arrow">&#8599;</span> code.claude.com/docs/en/changelog
+    </a>
+  </div>
+
+  <!-- 7: 中 -->
+  <div class="card mid">
+    <div class="badge-row">
+      <span class="badge mid">重要度：中</span>
+      <span class="date">2026-12-18</span>
+    </div>
+    <h2>claude -p、バックグラウンド処理後も前の回答を取得可能に</h2>
+    <div class="block">
+      <p class="h">何があったか</p>
+      <p>12月18日のアップデート（2.1.353）で、`claude -p --output-format json`（＝一度だけ指示して結果をJSON形式で受け取る使い方のこと）に`earlier_results`が追加された。バックグラウンドでの処理が別のターンを始めたときに、それより前のターンの回答をこのフィールドでまとめて受け取れるようになる。</p>
+    </div>
+    <div class="block">
+      <p class="h">何ができるようになるか</p>
+      <p>この週報のようにVPS上で`claude -p --output-format json`を使って自作した自動化スクリプトが、バックグラウンド処理を挟んで複数ターンに分かれて実行された場合でも、`earlier_results`を見れば前のターンまでの回答をJSONの中でそのまま確認できるようになり、ログやレスポンスの解析処理を自分で組みやすくなると分かる。</p>
+    </div>
+    <a class="source-link" href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">
+      <span class="arrow">&#8599;</span> code.claude.com/docs/en/changelog
+    </a>
+  </div>
+
+  <footer>
+    AIニュース週報 第19回<br>
+    2026年12月14日〜12月21日分
+  </footer>
+
+</div>
+</body>
+</html>

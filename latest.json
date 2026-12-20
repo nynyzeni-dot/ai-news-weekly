@@ -1,11 +1,14 @@
 {
-  "date": "2026-12-14",
-  "count": 4,
-  "url": "https://nynyzeni-dot.github.io/ai-news-weekly/weeks/2026-12-14.html",
+  "date": "2026-12-21",
+  "count": 7,
+  "url": "https://nynyzeni-dot.github.io/ai-news-weekly/weeks/2026-12-21.html",
   "items": [
-    {"title": "claude -p、別アカウント継続前に停止するように", "why": "複数アカウント・APIキーを使い分ける自動化スクリプトは、今後は黙って切り替わらず止まる。続けさせるには--allow-account-switchが要る", "url": "https://code.claude.com/docs/en/changelog"},
-    {"title": "Google、長尺対応の文字起こしAI「Gemini Transcribe」発表", "why": "最大8時間の録音をAPIで文字起こしでき、業界特有の固有名詞もカスタム単語として登録できる", "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"},
-    {"title": "ChatGPT「Astra」、スケッチからサイト作成に対応", "why": "スケッチや画像からLPの叩き台をレスポンシブなウェブページとして作れ、2つの資料の比較もできる", "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"},
-    {"title": "Cohere、オープンウェイトの文字起こしAI「Transcribe 2」公開", "why": "軽量版NanoをVPSに自分で置くかOpenRouter経由で秒単位課金で呼び出せ、コストを抑えた文字起こし環境を組める", "url": "https://cohere.com/blog/transcribe-2"}
+    {"title": "Claude Code、全ディスク削除のrmを拒否するガード追加", "why": "VPSで無人実行してる自動化スクリプトが誤って全消しコマンドを組んでも、Claude Code側で止めてくれるようになった", "url": "https://code.claude.com/docs/en/changelog"},
+    {"title": "Claude Code、git statusも無断実行できなくなる", "why": "auto mode以外でclaude -pを無人実行してると、git status/diffで止まる可能性がある。止めたくなければトップフォルダを信頼させるか--add-dirが要る", "url": "https://code.claude.com/docs/en/changelog"},
+    {"title": "higgsfieldに漫画→音声付きアニメ化の新機能「Anime Studio」", "why": "いつも使っとるhiggsfieldの契約枠で、漫画のコマ画像から音声付きの短いアニメ動画を試作できる。Claude Codeからコマンドで台本作りごと任せられる", "url": "https://higgsfield.ai/anime-studio-intro"},
+    {"title": "ChatGPT、Chat欄とWork欄が1つに統合", "why": "タブを使い分けなくても、込み入った指示を出せば自動でファイル編集・Web操作モードに切り替わるようになり、資料作成の手間が減る", "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"},
+    {"title": "LINE WORKS AiNote、Outlook連携とPC録音アプリ追加", "why": "複数店舗の美容室グループなら、店舗間の定例会議議事録をOutlook予定と連携して自動録音・共有させられる、組織運営向けの提案材料になる", "url": "https://line-works.com/pr/20261216/"},
+    {"title": "Claude Codeの/code-review、既定で軽微な指摘を非表示に", "why": "自作アプリのレビューで、既定では見落としバグだけに絞られるようになった。軽微な指摘も見たいなら--include-nitsが要る", "url": "https://code.claude.com/docs/en/changelog"},
+    {"title": "claude -p、バックグラウンド処理後も前の回答を取得可能に", "why": "VPSの自動化スクリプトが複数ターンに分かれて実行されても、earlier_resultsで前のターンの回答をJSONのまま確認できる", "url": "https://code.claude.com/docs/en/changelog"}
   ]
 }
